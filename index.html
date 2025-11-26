@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Generator - Mitti Cafe T2</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- SheetJS Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Excel Report Generator</h1>
+            <p class="subtitle">Mitti Cafe T2 - Sales Data Processor</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section class="input-section card">
+                <h2>Input Data</h2>
+                <div class="form-group">
+                    <label for="dateInput">Select Date:</label>
+                    <input type="date" id="dateInput" required>
+                </div>
+                <div class="form-group">
+                    <label for="apiResponse">Paste API Response (JSON):</label>
+                    <textarea 
+                        id="apiResponse" 
+                        rows="10" 
+                        placeholder='Paste your API JSON response here...'
+                        required
+                    ></textarea>
+                    <small style="color: #666; margin-top: 5px; display: block;">
+                        💡 Tip: Sample data is available in <code>sample_data.json</code> for testing
+                    </small>
+                </div>
+                <div class="button-group">
+                    <button id="addDataBtn" class="btn btn-primary">Add Data</button>
+                    <button id="loadSampleBtn" class="btn btn-secondary">Load Sample Data</button>
+                    <button id="clearAllBtn" class="btn btn-secondary">Clear All</button>
+                </div>
+                <div id="errorMessage" class="error-message"></div>
+                <div id="successMessage" class="success-message"></div>
+            </section>
+
+            <!-- Data Preview Section -->
+            <section class="preview-section card">
+                <div class="section-header">
+                    <h2>Stored Data</h2>
+                    <span id="entriesCount" class="badge">0 entries</span>
+                </div>
+                <div class="table-container">
+                    <table id="previewTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Total Items</th>
+                                <th>Dine Sales</th>
+                                <th>Chocolate+Gifting+Retail's</th>
+                                <th>Savouries+Ice cream+Desserts</th>
+                                <th>Beverage Sales</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="previewTableBody">
+                            <tr class="empty-state">
+                                <td colspan="7">No data added yet. Add your first entry above.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Export Section -->
+            <section class="export-section card">
+                <h2>Generate Excel Report</h2>
+                <p class="info-text">
+                    <span id="exportInfo">Add data to generate an Excel report.</span>
+                </p>
+                <button id="generateExcelBtn" class="btn btn-success" disabled>
+                    📥 Generate Excel
+                </button>
+            </section>
+        </main>
+
+        <footer>
+            <p>Excel Generator v1.0 | Mitti Cafe T2</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
